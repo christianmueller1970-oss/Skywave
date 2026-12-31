@@ -43,6 +43,19 @@ private func waitUntil(
         #expect(custom.connection == .serial(.init(port: "/dev/cu.usbserial-1", baud: 19200)))
     }
 
+    /// Der TS-590S antwortet über USB nur mit RTS/CTS (Hamlib nennt für
+    /// das Modell 2031 selbst CTS/RTS); ohne kam keine Verbindung zustande
+    /// (Report BUG-20261231-1544-ML). Icom bleibt immer ohne Handshake.
+    @Test func ts590sLaunchConfigUsesHardwareHandshake() throws {
+        let ts590 = try #require(RigProfileCatalog.bundled.profile(id: "kenwood-ts590s"))
+        let config = ts590.launchConfig(serialPort: "/dev/cu.usbserial-1", listenPort: 4534)
+        #expect(config.model == 2031)
+        #expect(
+            config.connection
+                == .serial(.init(port: "/dev/cu.usbserial-1", baud: 9600, handshake: .hardware)))
+        #expect(config.civAddress == nil)
+    }
+
     @Test func dummyRigNeedsNoPort() throws {
         let dummy = try #require(RigProfileCatalog.bundled.profile(id: "hamlib-dummy"))
         let config = dummy.launchConfig(serialPort: "", listenPort: 4534)
