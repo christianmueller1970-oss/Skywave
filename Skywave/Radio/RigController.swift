@@ -25,6 +25,18 @@ import WinlinkKit
         case bundled(RigctldLaunchConfig)
         /// Ein rigctld, den jemand anderes gestartet hat.
         case external(host: String, port: UInt16)
+
+        /// Hamlib-Modellnummer, soweit Skywave sie kennt: nur beim
+        /// mitgelieferten rigctld. WinlinkKit tastet damit die
+        /// Kenwood-Geräte mit Data-Eingang über `TX1` statt über das
+        /// Mikrofon (`RigctldClient.dataPTTModels`); bei einem fremden
+        /// rigctld bleibt es beim allgemeinen Sendebefehl.
+        var hamlibModel: Int? {
+            switch self {
+            case .bundled(let config): config.model
+            case .external: nil
+            }
+        }
     }
 
     private(set) var status = Status.disconnected
@@ -120,7 +132,9 @@ import WinlinkKit
             var readError = ""
             for attempt in 0..<Self.firstReadAttempts {
                 if attempt > 0 { try? await Task.sleep(for: .milliseconds(300)) }
-                guard let candidate = try? await RigctldClient.connect(host: host, port: port)
+                guard
+                    let candidate = try? await RigctldClient.connect(
+                        host: host, port: port, hamlibModel: link.hamlibModel)
                 else { continue }
                 reachedDaemon = true
                 do {

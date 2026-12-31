@@ -56,6 +56,27 @@ private func waitUntil(
         #expect(config.civAddress == nil)
     }
 
+    /// Der TS-590S tastete über USB ohne Modulation: Hamlibs `TX` nimmt
+    /// das Mikrofon, erst die Modellnummer lässt WinlinkKit `TX1`
+    /// senden (Report BUG-20261231-1544-ML).
+    @Test func bundledLinkPassesHamlibModelForDataPTT() throws {
+        let ts590 = try #require(RigProfileCatalog.bundled.profile(id: "kenwood-ts590s"))
+        let link = RigController.Link.bundled(
+            ts590.launchConfig(serialPort: "/dev/cu.usbserial-1", listenPort: 4534))
+        #expect(link.hamlibModel == 2031)
+        #expect(RigctldClient.pttValue(on: true, hamlibModel: link.hamlibModel) == 3)
+
+        let ic705 = try #require(RigProfileCatalog.bundled.profile(id: "icom-ic705"))
+        let icom = RigController.Link.bundled(
+            ic705.launchConfig(serialPort: "/dev/cu.usbserial-1", listenPort: 4534))
+        #expect(RigctldClient.pttValue(on: true, hamlibModel: icom.hamlibModel) == 1)
+
+        // Fremder rigctld: Modell unbekannt, es bleibt beim allgemeinen Befehl.
+        let external = RigController.Link.external(host: "127.0.0.1", port: 4532)
+        #expect(external.hamlibModel == nil)
+        #expect(RigctldClient.pttValue(on: true, hamlibModel: external.hamlibModel) == 1)
+    }
+
     @Test func dummyRigNeedsNoPort() throws {
         let dummy = try #require(RigProfileCatalog.bundled.profile(id: "hamlib-dummy"))
         let config = dummy.launchConfig(serialPort: "", listenPort: 4534)
