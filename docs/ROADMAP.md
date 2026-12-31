@@ -6,9 +6,15 @@ Zuletzt aufgeräumt: 2026-11-13
 - (nichts offen)
 
 ## Als Nächstes
-- [ ] Nächstes Release, nach den ersten Rückmeldungen der Tester: enthält bisher den Fix für
-  das leer erscheinende Betreff-Feld und die neue Adresszeile in den Kontakten (beides auf
-  `main`, noch nicht veröffentlicht)
+- [ ] Kenwood am Gerät bestätigen lassen (Meldung DM6CS, BUG-20261231-1544-ML in HAM-Tools): verbindet der
+  TS-590S über USB mit RTS/CTS, und moduliert eine ARDOP-Sitzung mit dem Data-Sendebefehl
+  (`TX1`, WinlinkKit 0.9.0)? Beides ist mit 0.8.1 veröffentlicht, aber nur durch Tests belegt;
+  TS-590SG, TS-890S und TS-990S sind aus der Hamlib-Quelle abgeleitet
+- [ ] Update von 0.8.0 auf 0.8.1 über Sparkle an der installierten App einspielen (Chris)
+- [ ] Data-PTT über einen fremden rigctld: dort kennt Skywave das Hamlib-Modell nicht und tastet
+  Kenwood weiter mit dem allgemeinen Sendebefehl (Mikrofon statt USB-Audio)
+- [ ] Flusskontrolle in den Funkgerät-Einstellungen wählbar machen; heute kommt sie nur aus dem
+  Profil – Anregung DM6CS
 - [ ] Seitenleiste: Mindestbreite prüfen – auf Englisch werden «Connections» und «Position
   report» in schmaler Breite abgeschnitten
 - [ ] ⌘Q beim Tune am Gerät prüfen; QSY über fremden rigctld am Gerät prüfen – Quelle:
@@ -39,6 +45,13 @@ Zuletzt aufgeräumt: 2026-11-13
 | CAT-Konzept 2026-11 (Plan nicht im Repo) | gemergt 2026-11-12, mit 0.7.0 veröffentlicht | feature/cat-konzept |
 
 ## Kürzlich erledigt
+- [x] Skywave 0.8.1 (Build 15) veröffentlicht: notarisierter Kandidat aus `aa47479` mit
+  WinlinkKit 0.9.0, GitHub-Release `v0.8.1` in `Skywave-releases`, Appcast-Eintrag, Notizen aus
+  `docs/release-notes/0.8.1.md`. Am Kandidaten geprüft: Start, Version im Info-Fenster,
+  mitgelieferter rigctld startet in der Sandbox, sauberes Beenden; kein Gerät angeschlossen,
+  keine Sitzung. Feed und Download von aussen gegengeprüft (Prüfsumme gleich) (2026-12-31)
+- [x] Kenwood TS-590S startet mit RTS/CTS; TS-590S/SG, TS-890S und TS-990S tasten mit dem
+  mitgelieferten rigctld über Data-PTT (`TX1`) – Meldung DM6CS, am Gerät ungeprüft (2026-12-31)
 - [x] Kontakte: Adresse steht vor der Bezeichnung und hat mehr Platz; eine in die Bezeichnung
   geratene Adresse rückt beim Laden ins Adressfeld (2026-11-13)
 - [x] Verfassen: Betreff-Feld erschien nach dem Einfügen leer (angehängte Leerzeichen aus dem
