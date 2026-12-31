@@ -449,7 +449,7 @@
     "defaultDataBits": 8,
     "defaultStopBits": 1,
     "defaultParity": "None",
-    "defaultHandshake": "None",
+    "defaultHandshake": "Hardware",
     "needsSerialPort": true,
     "supportsFreq": true,
     "supportsMode": true,
