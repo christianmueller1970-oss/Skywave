@@ -83,8 +83,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ch.hb9hji.skywave
         PRODUCT_NAME: Skywave
-        MARKETING_VERSION: 0.8.0
-        CURRENT_PROJECT_VERSION: 14
+        MARKETING_VERSION: 0.8.1
+        CURRENT_PROJECT_VERSION: 15
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete
         # Der Compiler meldet alle übersetzbaren Texte (SwiftUI-Aufrufe,
